@@ -29,6 +29,7 @@ Um jogo desenvolvido com HTML, CSS e JavaScript, executado diretamente no navega
 2. Extraia os arquivos.
 3. Abra a pasta do projeto no VS Code.
 4. Execute o `index.html` com a extensão Live Server.
+5. https://kingsofthegalaxiesedit.vercel.app/
 
 ## Controles
 
