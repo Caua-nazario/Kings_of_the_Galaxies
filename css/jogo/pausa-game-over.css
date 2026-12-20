@@ -1,0 +1,52 @@
+.game-over {
+   display: none;
+   margin-top: 10px;
+   font-family: 'Orbitron', sans-serif;
+   font-size: 14px;
+   letter-spacing: 0.15em;
+   color: #ff7b7b;
+   text-shadow: 0 0 12px rgba(255, 90, 90, 0.4);
+}
+
+.game-over.visible {
+   display: block;
+   animation: fadeIn 0.4s ease-out;
+}
+
+#tela-pausa {
+   position: absolute;
+   inset: 0;
+   display: none;
+   flex-direction: column;
+   align-items: center;
+   justify-content: center;
+   gap: 22px;
+   background: rgba(5, 11, 20, 0.6);
+   backdrop-filter: blur(2px);
+   z-index: 15;
+}
+
+#tela-pausa.visible {
+   display: flex;
+   animation: fadeIn 0.3s ease-out;
+}
+
+.titulo-pausa {
+   margin: 0;
+   font-family: 'Orbitron', sans-serif;
+   font-weight: 800;
+   font-size: 34px;
+   letter-spacing: 0.15em;
+   color: var(--ice);
+}
+
+.acoes-pausa {
+   display: flex;
+   flex-direction: column;
+   gap: 12px;
+   width: 240px;
+}
+
+.acoes-pausa button {
+   width: 100%;
+}

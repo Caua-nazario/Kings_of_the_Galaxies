@@ -1,0 +1,33 @@
+@media (min-width: 900px) and (min-height: 600px) {
+   .brand-name {
+      font-size: clamp(56px, 8vw, 96px);
+   }
+
+   .brand-tag {
+      font-size: clamp(14px, 1.5vw, 20px);
+   }
+
+   .painel-ranking {
+      max-width: 560px;
+      padding: 18px 30px 14px;
+   }
+
+   .ranking-title {
+      font-size: 18px;
+      margin-bottom: 14px;
+   }
+
+   .ranking-list li {
+      font-size: 18px;
+      padding: 9px 6px;
+   }
+
+   .acoes {
+      gap: 18px;
+   }
+
+   .btn-jogar {
+      padding: 18px 56px;
+      font-size: 26px;
+   }
+}

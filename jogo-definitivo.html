@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+   <meta charset="UTF-8">
+   <meta name="viewport" content="width=device-width, initial-scale=1">
+   <meta name="description" content="Back to space: jogo de nave espacial feito para o vestibular UNIFESO 2027.">
+   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self' data:; media-src 'self'; connect-src 'self'; base-uri 'self'; form-action 'self'; object-src 'none'">
+   <title>back to space</title>
+   <link rel="icon" href="img/unifeso.png">
+   <link rel="stylesheet" href="css/base/fontes.css">
+   <link rel="stylesheet" href="css/base/estrutura.css">
+   <link rel="stylesheet" href="css/menu/tela-inicial.css">
+   <link rel="stylesheet" href="css/jogo/pausa-game-over.css">
+   <link rel="stylesheet" href="css/menu/ranking.css">
+   <link rel="stylesheet" href="css/menu/botoes.css">
+   <link rel="stylesheet" href="css/menu/modal.css">
+   <link rel="stylesheet" href="css/responsivo/telas-pequenas.css">
+   <link rel="stylesheet" href="css/menu/configuracoes.css">
+   <link rel="stylesheet" href="css/responsivo/tela-grande.css">
+   <link rel="stylesheet" href="css/responsivo/telas-medias.css">
+   <link rel="stylesheet" href="css/responsivo/toque.css">
+   <link rel="stylesheet" href="css/menu/rodape.css">
+</head>
+
+<body>
+   <button type="button" class="botao-tela-cheia" id="botao-tela-cheia">TELA CHEIA</button>
+   <div class="game-shell">
+      <canvas id="canvas_animacao" width="500" height="500"></canvas>
+      <p class="aviso" id="aviso"></p>
+
+      <div id="tela-inicial">
+         <div class="hud-fundo" aria-hidden="true">
+            <svg class="hud-canto hud-sup-esq" viewBox="0 0 110 110"><path d="M2 50 V2 H50"/><path d="M14 14 H34 V22"/><path d="M2 62 V72"/></svg>
+            <svg class="hud-canto hud-sup-dir" viewBox="0 0 110 110"><path d="M2 50 V2 H50"/><path d="M14 14 H34 V22"/><path d="M2 62 V72"/></svg>
+            <svg class="hud-canto hud-inf-esq" viewBox="0 0 110 110"><path d="M2 50 V2 H50"/><path d="M14 14 H34 V22"/><path d="M2 62 V72"/></svg>
+            <svg class="hud-canto hud-inf-dir" viewBox="0 0 110 110"><path d="M2 50 V2 H50"/><path d="M14 14 H34 V22"/><path d="M2 62 V72"/></svg>
+            <svg class="hud-radar esq" viewBox="0 0 150 150"><circle cx="75" cy="75" r="70"/><circle cx="75" cy="75" r="46"/><circle cx="75" cy="75" r="20"/><path d="M75 75 L122 42"/><path d="M5 75 H145 M75 5 V145"/></svg>
+            <svg class="hud-radar dir" viewBox="0 0 150 150"><circle cx="75" cy="75" r="70"/><circle cx="75" cy="75" r="46"/><circle cx="75" cy="75" r="20"/><path d="M75 75 L122 42"/><path d="M5 75 H145 M75 5 V145"/></svg>
+            <svg class="hud-grafico esq" viewBox="0 0 200 100"><path d="M0 74 C40 74 50 34 90 44 S150 84 200 18"/><path d="M0 98 H200"/><path d="M0 4 V98"/></svg>
+            <svg class="hud-grafico dir" viewBox="0 0 200 100"><path d="M0 18 C50 84 90 84 110 44 S160 74 200 74"/><path d="M0 98 H200"/><path d="M200 4 V98"/></svg>
+         </div>
+         <div class="cabecalho">
+            <img class="brand-logo" src="img/unifeso.png" alt="UNIFESO">
+            <h1 class="brand-name">GAMEDEV</h1>
+            <p class="brand-tag">Kings of the Galaxies</p>
+            <p class="game-over" id="game-over"></p>
+         </div>
+
+         <div class="painel-ranking">
+            <h2 class="ranking-title">★ Top 5 Ranking ★</h2>
+            <ol class="ranking-list" id="lista-ranking"></ol>
+         </div>
+
+         <div class="acoes">
+            <button type="button" class="btn-secundario" id="btn-controles">Controles</button>
+            <button type="button" class="btn-jogar" id="btn-jogar">Jogar<span class="seta">▶</span></button>
+            <button type="button" class="btn-secundario" id="btn-ranking-completo">Ranking completo</button>
+            <button type="button" class="btn-secundario" id="btn-configuracoes">Configurações</button>
+         </div>
+
+         <p class="controls-hint">
+            <kbd>←</kbd><kbd>→</kbd> Mover · <kbd>Espaço</kbd> Atirar · <kbd>Enter</kbd> Pausar
+         </p>
+
+         <footer class="rodape-jogo">
+            <p class="criador-jogo">Criado por <strong>Cauã Nazário Xavier</strong></p>
+   <ul class="redes-jogo">
+      <li><a href="https://github.com/Caua-nazario" target="_blank" rel="noopener" aria-label="GitHub: Caua-nazario" title="GitHub: Caua-nazario"><svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor" aria-hidden="true"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg></a></li>
+      <li><a href="https://www.instagram.com/caua_xavier976" target="_blank" rel="noopener" aria-label="Instagram: @caua_xavier976" title="Instagram: @caua_xavier976"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg></a></li>
+      <li><a href="https://www.linkedin.com/in/cau%C3%A3-naz%C3%A1rio-xavier-056917401" target="_blank" rel="noopener" aria-label="LinkedIn: Cauã Nazário Xavier" title="LinkedIn: Cauã Nazário Xavier"><svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor" fill-rule="evenodd" aria-hidden="true"><path d="M2 2h20v20H2z M6.5 9.5h2.6V18H6.5z M7.8 5.5a1.5 1.5 0 1 1 0 3 1.5 1.5 0 0 1 0-3z M10.5 9.5h2.5v1.2c.4-.7 1.3-1.4 2.7-1.4 2.9 0 3.4 1.9 3.4 4.3V18h-2.6v-4c0-1 0-2.2-1.4-2.2s-1.6 1-1.6 2.1V18h-2.6z"/></svg></a></li>
+   </ul>
+   <nav class="legais-jogo" aria-label="Documentos legais">
+      <a href="termos.html">Termos de uso</a>
+      <a href="privacidade.html">Privacidade</a>
+      <a href="cookies.html">Cookies</a>
+   </nav>
+         </footer>
+
+         <div id="modal-config" class="modal">
+            <div class="modal-caixa">
+               <h2 class="ranking-title">Configurações</h2>
+               <div class="volume-controle">
+                  <label for="volume">Volume <span id="volume-valor">80%</span></label>
+                  <input type="range" id="volume" min="0" max="100" step="1" value="80">
+               </div>
+               <button type="button" class="btn-secundario" id="btn-voltar-config">Voltar</button>
+            </div>
+         </div>
+
+         <div id="modal" class="modal">
+            <div class="modal-caixa">
+               <h2 class="ranking-title" id="modal-titulo">Controles</h2>
+               <ul class="lista-controles modal-corpo" id="modal-controles">
+                  <li><strong>Mover</strong><span>Setas, WASD, direcional ou analógico</span></li>
+                  <li><strong>Atirar</strong><span>Espaço ou botão de baixo (X no PlayStation, A no Xbox)</span></li>
+                  <li><strong>Pausar</strong><span>Enter ou Start / Options</span></li>
+               </ul>
+               <ol class="ranking-list modal-corpo" id="modal-ranking"></ol>
+               <button type="button" class="btn-secundario" id="btn-voltar-modal">Voltar</button>
+            </div>
+         </div>
+      </div>
+      <div id="tela-pausa">
+         <h2 class="titulo-pausa">PAUSADO</h2>
+         <div class="acoes-pausa">
+            <button type="button" class="btn-secundario selecionado" id="btn-continuar">Continuar</button>
+            <button type="button" class="btn-secundario" id="btn-reiniciar">Reiniciar</button>
+         </div>
+      </div>
+   </div>
+   <div class="controles-toque">
+      <div class="grupo-controle grupo-mover">
+         <button type="button" class="botao-toque" data-tecla="37" aria-label="Mover para a esquerda">◀</button>
+         <button type="button" class="botao-toque" data-tecla="39" aria-label="Mover para a direita">▶</button>
+      </div>
+      <div class="grupo-controle grupo-acao">
+         <button type="button" class="botao-toque botao-pausa" data-tecla="13" aria-label="Pausar">Pausar</button>
+         <button type="button" class="botao-toque botao-tiro" data-tecla="32" aria-label="Atirar">Atirar</button>
+      </div>
+   </div>
+
+   <script src="js/motor/animacao.js"></script>
+   <script src="js/motor/teclado.js"></script>
+   <script src="js/motor/colisor.js"></script>
+   <script src="js/objetos/fundo.js"></script>
+   <script src="js/objetos/nave.js"></script>
+   <script src="js/objetos/inimigo.js"></script>
+   <script src="js/objetos/tiro.js"></script>
+   <script src="js/motor/spritesheet.js"></script>
+   <script src="js/objetos/explosao.js"></script>
+   <script src="js/interface/painel.js"></script>
+   <script src="js/objetos/powerup.js"></script>
+   <script src="js/objetos/escudo.js"></script>
+   <script src="js/objetos/velocidade.js"></script>
+   <script src="js/jogo/estado.js"></script>
+   <script src="js/jogo/carregamento.js"></script>
+   <script src="js/jogo/ranking.js"></script>
+   <script src="js/jogo/volume.js"></script>
+   <script src="js/jogo/aviso.js"></script>
+   <script src="js/jogo/controles.js"></script>
+   <script src="js/jogo/menu.js"></script>
+   <script src="js/jogo/pausa.js"></script>
+   <script src="js/jogo/ondas.js"></script>
+   <script src="js/jogo/partida.js"></script>
+   <script src="js/jogo/inicio.js"></script>
+</body>
+
+</html>

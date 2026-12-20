@@ -1,0 +1,179 @@
+/* —— Tela inicial —— */
+@keyframes fadeIn {
+   from {
+      opacity: 0;
+      transform: translateY(8px);
+   }
+
+   to {
+      opacity: 1;
+      transform: translateY(0);
+   }
+}
+
+@keyframes entrada {
+   from {
+      opacity: 0;
+      transform: translateX(-12px);
+   }
+
+   to {
+      opacity: 1;
+      transform: translateX(0);
+   }
+}
+
+@keyframes brandPulse {
+   0%,
+   100% {
+      text-shadow: 0 0 20px rgba(46, 196, 182, 0.35);
+   }
+
+   50% {
+      text-shadow: 0 0 36px rgba(46, 196, 182, 0.65);
+   }
+}
+
+@keyframes ctaGlow {
+   0%,
+   100% {
+      box-shadow: 0 0 0 1px var(--cyan), 0 0 18px rgba(46, 196, 182, 0.25);
+   }
+
+   50% {
+      box-shadow: 0 0 0 1px var(--cyan), 0 0 28px rgba(46, 196, 182, 0.5);
+   }
+}
+
+#tela-inicial {
+   position: fixed;
+   inset: 0;
+   display: none;
+   flex-direction: column;
+   align-items: center;
+   justify-content: space-between;
+   padding: clamp(16px, 3vh, 40px) clamp(16px, 4vw, 64px);
+   background: linear-gradient(180deg, rgba(5, 11, 20, 0.45) 0%, rgba(5, 11, 20, 0.9) 100%);
+   overflow: hidden;
+   z-index: 10;
+   animation: fadeIn 0.6s ease-out;
+}
+
+#tela-inicial::before {
+   content: '';
+   position: absolute;
+   inset: 0;
+   background:
+      url('../../img/fundo-nuvens.png') 0 0 / 500px 1000px repeat,
+      url('../../img/fundo-estrelas.png') 0 0 / 500px 1000px repeat;
+   opacity: 0.7;
+   animation: fundoDerivar 80s linear infinite;
+   pointer-events: none;
+   z-index: -1;
+}
+
+#tela-inicial > .cabecalho,
+#tela-inicial > .painel-ranking,
+#tela-inicial > .acoes,
+#tela-inicial > .controls-hint {
+   position: relative;
+   z-index: 1;
+}
+
+@keyframes fundoDerivar {
+   from { background-position: 0 0, 0 0; }
+   to { background-position: 0 -1000px, 0 -1000px; }
+}
+
+.hud-fundo {
+   position: absolute;
+   inset: 0;
+   pointer-events: none;
+   z-index: 0;
+}
+
+.hud-fundo::before {
+   content: '';
+   position: absolute;
+   inset: 0;
+   background-image:
+      linear-gradient(rgba(46, 196, 182, 0.07) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(46, 196, 182, 0.07) 1px, transparent 1px);
+   background-size: 48px 48px;
+   -webkit-mask-image: radial-gradient(ellipse at 50% 45%, #000 25%, transparent 80%);
+   mask-image: radial-gradient(ellipse at 50% 45%, #000 25%, transparent 80%);
+}
+
+.hud-fundo svg {
+   position: absolute;
+   fill: none;
+   stroke: var(--cyan);
+   stroke-width: 1.5;
+   opacity: 0.55;
+}
+
+.hud-canto {
+   width: 110px;
+   height: 110px;
+}
+
+.hud-sup-esq { top: 14px; left: 14px; }
+.hud-sup-dir { top: 14px; right: 14px; transform: scaleX(-1); }
+.hud-inf-esq { bottom: 14px; left: 14px; transform: scaleY(-1); }
+.hud-inf-dir { bottom: 14px; right: 14px; transform: scale(-1); }
+
+.hud-radar {
+   width: 150px;
+   height: 150px;
+   top: 20%;
+}
+
+.hud-radar.esq { left: 3%; }
+.hud-radar.dir { right: 3%; }
+
+.hud-grafico {
+   width: 200px;
+   height: 100px;
+   bottom: 90px;
+}
+
+.hud-grafico.esq { left: 3%; }
+.hud-grafico.dir { right: 3%; }
+
+#tela-inicial.visible {
+   display: flex;
+}
+
+.cabecalho {
+   display: flex;
+   flex-direction: column;
+   align-items: center;
+   width: 100%;
+}
+
+.brand-logo {
+   height: 22px;
+   width: auto;
+   margin-bottom: 8px;
+   opacity: 0.9;
+   animation: fadeIn 0.8s ease-out 0.1s both;
+}
+
+.brand-name {
+   font-family: 'Orbitron', sans-serif;
+   font-weight: 800;
+   font-size: 40px;
+   line-height: 1;
+   letter-spacing: 0.12em;
+   color: var(--ice);
+   animation: brandPulse 3.5s ease-in-out infinite;
+}
+
+.brand-tag {
+   margin-top: 8px;
+   font-size: 13px;
+   font-weight: 600;
+   letter-spacing: 0.28em;
+   text-transform: uppercase;
+   color: var(--cyan);
+}

@@ -1,0 +1,94 @@
+.rodape-jogo {
+   position: relative;
+   z-index: 1;
+   display: flex;
+   flex-direction: column;
+   align-items: center;
+   gap: 6px;
+   font-family: 'Rajdhani', sans-serif;
+   font-size: 14px;
+   color: var(--muted);
+}
+
+.criador-jogo strong {
+   color: var(--ice);
+   font-weight: 600;
+}
+
+.redes-jogo {
+   list-style: none;
+   display: flex;
+   gap: 10px;
+}
+
+.redes-jogo a,
+.criador-redes a {
+   display: flex;
+   align-items: center;
+   justify-content: center;
+   gap: 10px;
+   color: var(--ice);
+   text-decoration: none;
+   background: rgba(8, 22, 38, 0.6);
+   transition: border-color 0.2s, color 0.2s, transform 0.2s;
+}
+
+.redes-jogo a {
+   width: 36px;
+   height: 36px;
+   border: 1px solid var(--line);
+}
+
+.redes-jogo a:hover,
+.redes-jogo a:focus-visible,
+.criador-redes a:hover,
+.criador-redes a:focus-visible {
+   border-color: var(--cyan);
+   color: var(--cyan);
+}
+
+.redes-jogo a:hover {
+   transform: translateY(-2px);
+}
+
+.legais-jogo {
+   display: flex;
+   flex-wrap: wrap;
+   justify-content: center;
+   gap: 4px 16px;
+}
+
+.legais-jogo a {
+   color: var(--cyan);
+   text-decoration: none;
+}
+
+.legais-jogo a:hover,
+.legais-jogo a:focus-visible {
+   text-decoration: underline;
+}
+
+@media (max-height: 700px) {
+   .rodape-jogo {
+      flex-direction: row;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 6px 14px;
+      font-size: 12px;
+   }
+
+   .criador-jogo {
+      display: none;
+   }
+
+   .redes-jogo a {
+      width: 30px;
+      height: 30px;
+   }
+}
+
+@media (max-height: 520px) {
+   #tela-inicial > .controls-hint {
+      display: none;
+   }
+}

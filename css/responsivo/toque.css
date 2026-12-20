@@ -1,0 +1,41 @@
+@media (pointer: coarse) {
+   .controles-toque {
+      display: flex;
+   }
+
+   .controls-hint {
+      display: none;
+   }
+}
+
+@media (pointer: coarse) and (orientation: landscape) {
+   body {
+      flex-direction: row;
+   }
+
+   .controles-toque {
+      display: contents;
+   }
+
+   .grupo-mover {
+      order: 0;
+      flex: 0 0 170px;
+   }
+
+   .game-shell {
+      order: 1;
+      width: min(calc(100vw - 360px), calc((100svh - 32px) * 1.78));
+      height: calc(100svh - 32px);
+   }
+
+   .grupo-acao {
+      order: 2;
+      flex: 0 0 130px;
+      flex-direction: column;
+   }
+
+   .grupo-acao .botao-toque {
+      flex: none;
+      height: 60px;
+   }
+}

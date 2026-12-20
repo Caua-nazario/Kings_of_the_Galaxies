@@ -1,0 +1,116 @@
+.acoes {
+   display: flex;
+   align-items: center;
+   justify-content: center;
+   gap: 8px;
+   width: 100%;
+}
+
+.btn-secundario,
+.btn-jogar {
+   font-family: 'Rajdhani', sans-serif;
+   text-transform: uppercase;
+   color: var(--ice);
+   background: rgba(8, 22, 38, 0.75);
+   border: 1px solid var(--line);
+   cursor: pointer;
+   transition: transform 0.15s ease, background 0.15s ease, box-shadow 0.15s ease, border-color 0.15s ease;
+}
+
+.btn-secundario {
+   padding: 9px 10px;
+   font-size: 12px;
+   font-weight: 700;
+   letter-spacing: 0.08em;
+}
+
+.btn-jogar {
+   min-width: 150px;
+   padding: 13px 18px;
+   font-family: 'Orbitron', sans-serif;
+   font-size: 17px;
+   font-weight: 700;
+   letter-spacing: 0.15em;
+   color: #e6fbff;
+   border: 2px solid var(--cyan);
+   background: rgba(46, 196, 182, 0.12);
+   box-shadow: inset 0 0 16px rgba(46, 196, 182, 0.35), 0 0 16px rgba(46, 196, 182, 0.35);
+   animation: ctaGlow 2.8s ease-in-out infinite;
+}
+
+.btn-jogar .seta {
+   margin-left: 8px;
+   font-size: 13px;
+}
+
+.btn-secundario:hover,
+.btn-secundario.selecionado,
+.btn-jogar:hover,
+.btn-jogar.selecionado {
+   border-color: var(--cyan);
+   color: #fff;
+   background: rgba(46, 196, 182, 0.22);
+}
+
+.btn-secundario:hover,
+.btn-secundario.selecionado {
+   box-shadow: 0 0 12px rgba(46, 196, 182, 0.35);
+}
+
+.btn-jogar:hover,
+.btn-jogar.selecionado {
+   transform: scale(1.05);
+}
+
+.btn-secundario:active,
+.btn-jogar:active {
+   transform: scale(0.97);
+}
+
+.controls-hint {
+   display: flex;
+   flex-wrap: wrap;
+   align-items: center;
+   justify-content: center;
+   gap: 6px 10px;
+   font-size: 13px;
+   font-weight: 500;
+   letter-spacing: 0.04em;
+   color: var(--muted);
+}
+
+.controls-hint kbd {
+   font-family: 'Rajdhani', sans-serif;
+   font-size: 12px;
+   font-weight: 700;
+   color: var(--ice);
+   padding: 1px 6px;
+   border: 1px solid var(--line);
+   background: rgba(8, 22, 38, 0.8);
+}
+
+.botao-tela-cheia {
+   display: none;
+   position: fixed;
+   top: 12px;
+   right: 12px;
+   z-index: 40;
+   padding: 8px 12px;
+   font-family: 'Orbitron', sans-serif;
+   font-size: 11px;
+   letter-spacing: 0.12em;
+   color: var(--ice);
+   background: rgba(8, 22, 38, 0.85);
+   border: 1px solid var(--cyan);
+   cursor: pointer;
+}
+
+.botao-tela-cheia:hover {
+   box-shadow: 0 0 14px rgba(46, 196, 182, 0.45);
+}
+
+@media (pointer: fine) {
+   .botao-tela-cheia {
+      display: block;
+   }
+}

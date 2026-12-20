@@ -1,0 +1,12 @@
+@media (max-width: 900px), (max-height: 600px) {
+   .hud-radar,
+   .hud-grafico {
+      display: none;
+   }
+}
+
+@media (max-width: 540px), (max-height: 540px) {
+   .hud-fundo {
+      display: none;
+   }
+}

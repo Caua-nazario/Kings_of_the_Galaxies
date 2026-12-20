@@ -1,0 +1,68 @@
+.modal {
+   position: absolute;
+   inset: 0;
+   display: none;
+   align-items: center;
+   justify-content: center;
+   padding: 28px;
+   background: rgba(5, 11, 20, 0.72);
+   z-index: 20;
+}
+
+.modal.visible {
+   display: flex;
+   animation: fadeIn 0.3s ease-out;
+}
+
+.modal-caixa {
+   width: 100%;
+   max-width: 380px;
+   padding: 16px 18px 18px;
+   display: flex;
+   flex-direction: column;
+   gap: 12px;
+   background: #08162a;
+   border: 2px solid var(--cyan);
+   box-shadow: 0 0 22px rgba(46, 196, 182, 0.3);
+}
+
+.modal-corpo {
+   max-height: 300px;
+   overflow-y: auto;
+}
+
+.modal-caixa .btn-secundario {
+   align-self: center;
+   padding: 9px 22px;
+}
+
+.lista-controles {
+   list-style: none;
+   display: flex;
+   flex-direction: column;
+}
+
+.lista-controles li {
+   display: flex;
+   flex-direction: column;
+   gap: 4px;
+   padding: 9px 4px;
+   border-bottom: 1px solid rgba(46, 196, 182, 0.18);
+}
+
+.lista-controles li:last-child {
+   border-bottom: none;
+}
+
+.lista-controles strong {
+   font-family: 'Orbitron', sans-serif;
+   font-size: 13px;
+   letter-spacing: 0.1em;
+   text-transform: uppercase;
+   color: var(--cyan);
+}
+
+.lista-controles span {
+   font-size: 15px;
+   color: var(--ice);
+}
